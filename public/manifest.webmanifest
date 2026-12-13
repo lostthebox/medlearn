@@ -1,6 +1,6 @@
 {
-  "name": "Rounds Study Companion",
-  "short_name": "Rounds",
+  "name": "Med Learn",
+  "short_name": "Med Learn",
   "start_url": "./#/today",
   "scope": "./",
   "display": "standalone",

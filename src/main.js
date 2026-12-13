@@ -24,7 +24,7 @@ async function boot() {
 function renderLogin(error = '') {
   app.innerHTML = `
     <main class="login">
-      <h1>Rounds</h1>
+      <h1>Med Learn</h1>
       <p class="muted">Study companion</p>
       <form>
         <input type="password" name="password" placeholder="Password" autocomplete="current-password" required autofocus>

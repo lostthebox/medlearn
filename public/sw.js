@@ -1,6 +1,6 @@
 // Service worker: makes the app installable and opens offline with the last-loaded shell.
 // Data (Supabase) and the embedding model are never cached here.
-const CACHE = 'rounds-shell-v1';
+const CACHE = 'medlearn-shell-v2';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
