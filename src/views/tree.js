@@ -158,7 +158,7 @@ function openAsk() {
   const focus = state.nodes.find((n) => n.id === state.focusId);
   sheet(`<h3>Ask about ${esc(focus.label)}</h3>
     <p class="muted small">The answer is added here as a new card, with detail below it, so it stays in this topic, its map and its quizzes.</p>
-    <textarea class="ask-input" rows="3" placeholder="e.g. How do I perform the HINTS exam?"></textarea>
+    <textarea class="ask-input" rows="3" placeholder="e.g. How do you section the coronary arteries?"></textarea>
     <div class="sheet-actions"><button class="btn primary" data-act="ask-send">Ask</button></div>`);
   setTimeout(() => $('.ask-input', state.root)?.focus(), 50);
 }

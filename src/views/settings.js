@@ -9,9 +9,9 @@ export function renderSettings(root) {
     <header class="page-head"><h1>Settings</h1></header>
     <form class="settings">
       <h2>Study preferences <span class="muted small">(optional)</span></h2>
-      <label>Career interest<input name="career_interest" value="${esc(s.career_interest || '')}" placeholder="e.g. future internist"></label>
-      <label>Specialties to emphasise<input name="emphasis" value="${esc((s.emphasis || []).join(', '))}" placeholder="e.g. ENT, cardiology"></label>
-      <p class="small muted">Topics in these specialties get a slightly fuller “basic” lesson. Leave empty for a general medical-student level.</p>
+      <label>Extra focus<input name="career_interest" value="${esc(s.career_interest || '')}" placeholder="e.g. medicolegal death investigation, cardiac devices"></label>
+      <label>Areas to emphasise<input name="emphasis" value="${esc((s.emphasis || []).join(', '))}" placeholder="e.g. cardiovascular, toxicology"></label>
+      <p class="small muted">Lessons are written for an anatomic pathologist in cardiovascular and autopsy fellowship, starting forensic fellowship in July 2027. These fields add to that; leave them empty if not needed.</p>
       <h2>Reading</h2>
       <label>Theme<select name="theme">
         ${['auto', 'light', 'dark'].map((t) => `<option value="${t}" ${s.theme === t ? 'selected' : ''}>${{ auto: 'Follow device', light: 'Paper (light)', dark: 'Night (dark)' }[t]}</option>`).join('')}

@@ -219,7 +219,7 @@ export async function buildLesson(item, depth, { books, settings, onStep = () =>
     const cites = [...new Map(ps.map((p) => [`${p.book_id}|${p.page_start}`, { book_title: p.book_title, page: p.page_start }])).values()];
     const citeText = (p) => `${shortTitle(p.book_title)} p. ${p.page_start}`;
     let text = await db.connectNote({
-      topic, section: s.title, level: settings?.career_interest || 'general medical student',
+      topic, section: s.title, level: settings?.career_interest || 'pathology fellow (cardiovascular, autopsy, forensic)',
       passages: ps.map((p) => ({ cite: citeText(p), text: p.text })),
     });
     if (!text) {
