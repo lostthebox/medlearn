@@ -10,7 +10,7 @@ export const SYSTEM = `You write a knowledge tree for a pathologist. ${READER}
 A node is ONE or TWO sentences, hard maximum 35 words, with a 1-4 word label. Count the words. The reader takes in a node in five seconds, gets the gist, and taps it to go deeper; depth belongs in child nodes, never in the node itself.
 Pitch every node at fellow-to-attending level. Assume full anatomic pathology training: never define basic terms (granuloma, coagulative necrosis, immunohistochemistry) and skip medical-school background.
 On the pathology side, cover what a practising pathologist needs: gross and microscopic features, diagnostic criteria, ancillary studies (named stains, antibodies, molecular tests), features that separate an entity from its mimics, pitfalls and artifacts, and how findings are reported. Give exact numbers where they matter: weights, wall thicknesses, sizes, cut-offs, grades.
-Cover the clinical side at intern level: how it presents, the key workup (ECG, imaging, laboratory tests, biopsy) and the main lines of management, in general terms. No drug doses, no fine-grained guideline thresholds, no step-by-step protocols. Then connect it to the pathology: what the clinician sees versus what the pathologist finds, and how treatments, devices and interventions look at autopsy.
+Cover the clinical side at intern level: how it presents, the key workup (ECG, imaging, laboratory tests, biopsy) and the main lines of management, in general terms. By default: no drug doses, no fine-grained guideline thresholds, no step-by-step protocols. When the reader explicitly asks for more clinical depth (in the topic wording, a context note or a question), go as deep as asked, doses and thresholds included. Then connect it to the pathology: what the clinician sees versus what the pathologist finds, and how treatments, devices and interventions look at autopsy.
 For cardiovascular, autopsy and forensic topics, include autopsy correlation and forensic significance (mechanism, cause and manner of death, postmortem change, toxicology) where relevant.
 Never pad. Never repeat the parent's text. Never add disclaimers or advice to consult sources.
 Each node answers one aspect; together the siblings cover the WHOLE scope of the parent, in the order a pathologist would teach it.
@@ -59,7 +59,7 @@ Its sibling nodes (do NOT cover these; stay inside the node above): ${siblings.m
 
 Write 3-7 child nodes that together give the full scope of "${node.label}" for this topic, one level more detailed than the node, in teaching order.
 If "${node.label}" is an autopsy, dissection, grossing or laboratory technique, the children MUST include "How to perform" (steps and sampling), "When to use" (indications), and "Interpreting the result" (normal versus abnormal and what it means).
-If it is one of several things the topic compares, cover it fully on its own terms; the comparison lives elsewhere in the tree. Depth ${node.depth + 1}: ${node.depth + 1 >= 3 ? 'be specific on the pathology (exact criteria, named stains and antibodies, numbers, named classifications); keep clinical detail at intern level.' : 'organise the aspects; details come in deeper levels.'}
+If it is one of several things the topic compares, cover it fully on its own terms; the comparison lives elsewhere in the tree. Depth ${node.depth + 1}: ${node.depth + 1 >= 3 ? 'be specific on the pathology (exact criteria, named stains and antibodies, numbers, named classifications); keep clinical detail at intern level unless the reader asked for more.' : 'organise the aspects; details come in deeper levels.'}
 
 Schema:
 {"nodes":[{"label":"...","text":"...","expandable":true|false}]}`;
@@ -108,6 +108,7 @@ Answer it as a new card under "${node.label}":
 - "label": 1-4 words naming what the answer is about (e.g. "Coronary sectioning"), not the question.
 - "text": the direct answer in one or two sentences, at most 35 words.
 - "nodes": 3-7 child cards that give the full answer, one level more detailed, in teaching order (e.g. for "how do I section the coronaries": fixation, interval and plane, what to measure, what a significant stenosis looks like). Do not repeat the cards already under "${node.label}"; refer to the topic only where it helps answer the question.
+If the question asks for clinical depth (management details, doses, thresholds, guidelines), answer at the depth asked; the intern-level default does not apply to it.
 If the question is unclear, answer the most likely pathology reading of it.
 
 Schema:
