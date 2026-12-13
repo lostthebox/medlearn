@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "generator": "node tools/generator.mjs",
     "generator:once": "node tools/generator.mjs --once",
-    "generator:install": "sh tools/install-generator.sh",
-    "generator:uninstall": "sh tools/install-generator.sh uninstall",
+    "generator:install": "node tools/install-generator.mjs",
+    "generator:uninstall": "node tools/install-generator.mjs uninstall",
     "tree:test": "node tools/tree-test.mjs"
   },
   "dependencies": {

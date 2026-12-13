@@ -21,7 +21,10 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !OWNER_EMAIL || !OWNER_PASSWORD || OW
   process.exit(2);
 }
 const once = process.argv.includes('--once');
-const PREBUILD_DEPTH = 2;     // roots are expanded this deep ahead of time
+// Roots are expanded this deep ahead of time. 2 = each topic's sections are ready before you
+// tap them (about 8 Claude calls per new topic); 1 = only the topic outline is built ahead and
+// each section is written when you open it (1 call per topic, a short wait per tap).
+const PREBUILD_DEPTH = Number(process.env.ROUNDS_PREBUILD_DEPTH || 2);
 const IDLE_MS = 4000;         // poll interval when nothing is pending (realtime also wakes us)
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
