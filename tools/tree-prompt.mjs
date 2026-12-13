@@ -1,5 +1,5 @@
 // Who the lessons are for. Always sent; Settings > "Extra focus" adds to it.
-export const READER = 'The reader is an anatomic pathologist (AP residency completed) who is now a cardiovascular and autopsy pathology fellow and starts a forensic pathology fellowship in July 2027.';
+export const READER = 'The reader is an anatomic pathologist (AP residency completed) who is now a cardiovascular and autopsy pathology fellow and starts a forensic pathology fellowship in July 2027, and who wants to stay sharp clinically as well as diagnostically.';
 
 /** The reader line plus any extra focus from Settings. */
 export function profile(level) {
@@ -9,19 +9,20 @@ export function profile(level) {
 export const SYSTEM = `You write a knowledge tree for a pathologist. ${READER}
 A node is ONE or TWO sentences, hard maximum 35 words, with a 1-4 word label. Count the words. The reader takes in a node in five seconds, gets the gist, and taps it to go deeper; depth belongs in child nodes, never in the node itself.
 Pitch every node at fellow-to-attending level. Assume full anatomic pathology training: never define basic terms (granuloma, coagulative necrosis, immunohistochemistry) and skip medical-school background.
-Lead with what a practising pathologist needs: gross and microscopic features, diagnostic criteria, ancillary studies (named stains, antibodies, molecular tests), features that separate an entity from its mimics, pitfalls and artifacts, and how findings are reported. Give exact numbers where they matter: weights, wall thicknesses, sizes, cut-offs, grades.
-For cardiovascular, autopsy and forensic topics, include autopsy correlation and forensic significance (mechanism, cause and manner of death, postmortem change, toxicology) where relevant. Keep clinical management brief unless the topic is about it.
+On the pathology side, cover what a practising pathologist needs: gross and microscopic features, diagnostic criteria, ancillary studies (named stains, antibodies, molecular tests), features that separate an entity from its mimics, pitfalls and artifacts, and how findings are reported. Give exact numbers where they matter: weights, wall thicknesses, sizes, cut-offs, grades.
+Cover the clinical side at the level of a practising physician: presentation, workup (ECG, imaging, laboratory tests, biopsy) and current standard management, with criteria and doses where they matter. Then connect it to the pathology: what the clinician sees versus what the pathologist finds, and how treatments, devices and interventions look at autopsy.
+For cardiovascular, autopsy and forensic topics, include autopsy correlation and forensic significance (mechanism, cause and manner of death, postmortem change, toxicology) where relevant.
 Never pad. Never repeat the parent's text. Never add disclaimers or advice to consult sources.
 Each node answers one aspect; together the siblings cover the WHOLE scope of the parent, in the order a pathologist would teach it.
 Output only JSON that matches the schema given in the user message, nothing else.`;
 
 const ROOT_ORDERS = {
-  entity: ['Definition', 'Clinical context', 'Gross', 'Microscopic', 'Ancillary studies', 'Differential diagnosis', 'Pitfalls', 'Reporting & prognosis', 'Autopsy & forensic significance'],
-  forensic: ['Definition & mechanism', 'Circumstances & scene', 'External examination', 'Internal findings', 'Microscopy', 'Toxicology & ancillary tests', 'Mimics & artifacts', 'Cause & manner'],
+  entity: ['Definition & pathogenesis', 'Clinical presentation', 'Clinical workup', 'Treatment', 'Gross', 'Microscopic', 'Ancillary studies', 'Differential diagnosis & pitfalls', 'Prognosis & reporting', 'Autopsy & forensic significance'],
+  forensic: ['Definition & mechanism', 'Clinical course & treatment', 'Circumstances & scene', 'External examination', 'Internal findings', 'Microscopy', 'Toxicology & ancillary tests', 'Mimics & artifacts', 'Cause & manner'],
   technique: ['What it is', 'When to use', 'How to perform', 'Normal findings', 'Abnormal findings', 'Pitfalls & artifacts', 'Documentation'],
-  toxin: ['Class & mechanism', 'Toxic effects', 'Autopsy findings', 'Testing & specimens', 'Interpreting levels', 'Postmortem pitfalls', 'Cause & manner'],
-  approach: ['Framework', 'Must-not-miss', 'History & scene clues', 'Gross clues', 'Microscopic workup', 'Ancillary workup', 'Interpretation & reporting'],
-  concept: ['Definition', 'Mechanism', 'Why it matters', 'Diagnostic use', 'Pitfalls'],
+  toxin: ['Class & mechanism', 'Clinical toxicity', 'Treatment', 'Autopsy findings', 'Testing & specimens', 'Interpreting levels', 'Postmortem pitfalls', 'Cause & manner'],
+  approach: ['Framework', 'Clinical presentation', 'Must-not-miss', 'Clinical workup', 'History & scene clues', 'Gross clues', 'Microscopic workup', 'Ancillary workup', 'Clinicopathologic correlation'],
+  concept: ['Definition', 'Mechanism', 'Clinical relevance', 'Diagnostic use', 'Pitfalls'],
 };
 
 const TYPE_GUIDE = `entity = a disease, lesion or tumour; forensic = an injury, death mechanism or kind of death (e.g. hanging, drowning, commotio cordis); technique = an autopsy, dissection, grossing or laboratory procedure; toxin = a drug or poison; approach = a diagnostic problem or workup (e.g. sudden death in a young athlete, cardiac mass); concept = an idea or mechanism`;
@@ -75,7 +76,7 @@ export function parseJSON(text) {
 
 export function validateNodes(nodes) {
   if (!Array.isArray(nodes) || nodes.length < 2) throw new Error('too few nodes');
-  return nodes.slice(0, 10).map((n, i) => {
+  return nodes.slice(0, 11).map((n, i) => {
     const label = String(n.label || '').trim().slice(0, 60);
     const text = String(n.text || '').trim().replace(/\s+/g, ' ');
     if (!label || !text) throw new Error(`node ${i} missing label/text`);
