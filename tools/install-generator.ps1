@@ -14,7 +14,7 @@ $Log = Join-Path $LogDir "generator.log"
 function Stop-Generator {
   Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
   Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue |
-    Where-Object { $_.CommandLine -like "*generator.mjs*" } |
+    Where-Object { $_.CommandLine -match '[\\/]generator\.mjs' } |   # not install-generator.mjs
     ForEach-Object { Invoke-CimMethod -InputObject $_ -MethodName Terminate | Out-Null }
 }
 
@@ -26,13 +26,22 @@ if ($Mode -eq "uninstall") {
 }
 
 $Node = (Get-Command node -ErrorAction Stop).Source
-if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
-  Write-Warning "Claude Code (claude) is not on PATH. Install it first, or set CLAUDE_BIN in .env.local."
+# Find Claude Code now and give the task its full path, so the task works even when
+# Claude Code's folder is not on the Windows PATH.
+$Claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
+if (-not $Claude) {
+  $guess = Join-Path $HOME ".local\bin\claude.exe"
+  if (Test-Path $guess) { $Claude = $guess }
 }
+if (-not $Claude) {
+  Write-Host "Could not find Claude Code (claude.exe). Install it, then run this again." -ForegroundColor Red
+  exit 1
+}
+Write-Host "using Claude Code at $Claude"
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 
 # A hidden PowerShell window runs node and appends its output to the log.
-$Command = "& '$Node' '$Root\tools\generator.mjs' *>> '$Log'"
+$Command = "`$env:CLAUDE_BIN='$Claude'; & '$Node' '$Root\tools\generator.mjs' *>> '$Log'"
 $Action = New-ScheduledTaskAction -Execute "powershell.exe" `
   -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command `"$Command`"" `
   -WorkingDirectory $Root
