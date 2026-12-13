@@ -15,7 +15,7 @@ import { renderQuiz, leaveQuiz } from './views/quiz.js';
 const app = document.getElementById('app');
 
 async function boot() {
-  try { applyTheme(localStorage.getItem('rounds-theme') || 'auto'); } catch { applyTheme('auto'); }
+  try { applyTheme((localStorage.getItem('medlearn-theme') || localStorage.getItem('rounds-theme')) || 'auto'); } catch { applyTheme('auto'); }
   const session = await db.session();
   if (!session) return renderLogin();
   await start();

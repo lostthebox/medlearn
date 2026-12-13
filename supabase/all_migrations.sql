@@ -1,4 +1,4 @@
--- Rounds Study Companion — schema v1
+-- Med Learn — schema v1
 -- Run this once in the Supabase SQL editor (or `supabase db push`).
 -- Every table carries user_id and is protected by row-level security, so the
 -- data model is already multi-user ready even though v1 has a single owner.
@@ -202,7 +202,7 @@ create policy "own files read"   on storage.objects for select using (bucket_id 
 create policy "own files write"  on storage.objects for insert with check (bucket_id in ('books','figures') and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "own files update" on storage.objects for update using (bucket_id in ('books','figures') and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "own files delete" on storage.objects for delete using (bucket_id in ('books','figures') and (storage.foldername(name))[1] = auth.uid()::text);
--- Rounds — knowledge tree (v2). Run in the Supabase SQL editor after 001_init.sql.
+-- Med Learn — knowledge tree (v2). Run in the Supabase SQL editor after 001_init.sql.
 -- Nodes are short generated paragraphs; requests are the queue the laptop generator works through.
 
 create table public.tree_nodes (
@@ -255,7 +255,7 @@ create policy "own rows" on public.node_marks for all using (user_id = auth.uid(
 -- Let the phone wait for results without polling: enable realtime on these tables.
 alter publication supabase_realtime add table public.tree_nodes;
 alter publication supabase_realtime add table public.tree_requests;
--- Rounds — study trail. Run in the Supabase SQL editor after 002_tree.sql.
+-- Med Learn — study trail. Run in the Supabase SQL editor after 002_tree.sql.
 -- Records which nodes you have opened, so the Map shows where you went.
 alter table public.tree_nodes
   add column if not exists visited_at  timestamptz,

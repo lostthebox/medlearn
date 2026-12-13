@@ -1,7 +1,7 @@
 // Local backend: IndexedDB in this browser only. Same interface as supabase.js.
 import { cosine, keywordScore, tokenize } from '../lib/text.js';
 
-const DB_NAME = 'rounds-local';
+const DB_NAME = 'medlearn-local';
 const STORES = ['lists', 'items', 'books', 'book_sections', 'chunks', 'figures', 'lessons', 'highlights', 'settings', 'files', 'tree_nodes', 'node_marks'];
 const LOCAL_USER = 'local-user';
 

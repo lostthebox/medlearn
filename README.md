@@ -1,13 +1,13 @@
-# Rounds — Study Companion (v2)
+# Med Learn
 
-Capture what comes up on rounds in a few seconds, then learn it as a **knowledge tree**: short paragraphs (1–2 sentences each) covering the whole scope of the topic in clinical order, each one opening into its own short paragraphs, as deep as you need. Your own textbooks are one tap away from any node ("In your books").
+A personal lesson builder for pathology, forensic and medical topics. Add a topic or question in a few seconds, then learn it as a **knowledge tree**: short paragraphs (1–2 sentences each) covering the whole scope of the topic in clinical order, each one opening into its own short paragraphs, as deep as you need. Your own textbooks are one tap away from any node ("In your books").
 
 ## v2: the knowledge tree
 
 - **Nodes are written by Claude**, through your Claude subscription (Claude Code headless), not an API key. Content is generated, not quoted; verify doses and cut-offs against the book node ("In your books" shows the matching textbook passage with page).
 - **How it runs:** the phone/web app writes a request to Supabase; a small **generator on your laptop** (`npm run generator`, or installed at login with `npm run generator:install`) picks it up, runs `claude -p`, and writes the nodes back. Roots are pre-built two levels deep for every open item, so most taps are instant; deeper dives wait for the laptop if it is asleep. Config lives in `.env.local` (copy of `.env.example` plus `OWNER_PASSWORD`); it never leaves the laptop.
 - **Database:** run `supabase/migrations/002_tree.sql` after `001_init.sql`.
-- **Model:** `claude-sonnet-5-5` by default (same node quality as Opus in testing, three times faster); set `ROUNDS_MODEL` in `.env.local` to change it.
+- **Model:** `claude-sonnet-5-5` by default (same node quality as Opus in testing, three times faster); set `MEDLEARN_MODEL` in `.env.local` to change it.
 - In local mode (no Supabase) the dev server builds trees itself via `/__tree`.
 - **Quiz** (item page → Quiz): a case-based multiple-choice quiz built only from the sections you have read (visited nodes plus the children shown on them). Every answer is checked against the exact sentence in its source node; after answering you can open that section over the quiz and come straight back. Quizzes are stored in the `lessons` table (`depth = 'quiz:<time>'`), written by the same laptop generator; no extra SQL needed. Dry run: `node tools/quiz-test.mjs "<topic>"`.
 - The verbatim lesson builder from v1 is still there ("From your books" on an item) but no longer runs in the background.
@@ -92,3 +92,7 @@ With no Supabase settings the app runs in **local mode**: everything stays in th
 ## Copyright
 
 Your books are processed for your private use only. They are stored in private buckets, readable only by your account, and never published or shared.
+
+## Credit
+
+Based on Rounds by Aviv Ziv, used with permission.

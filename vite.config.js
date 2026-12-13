@@ -16,7 +16,7 @@ export default defineConfig({
  */
 function devTreeGenerator() {
   return {
-    name: 'rounds-dev-tree',
+    name: 'medlearn-dev-tree',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use('/__quiz', async (req, res) => {

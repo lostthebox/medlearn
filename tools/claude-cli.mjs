@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
 import { SYSTEM, parseJSON } from './tree-prompt.mjs';
 
 // Sonnet 5.5: same node quality as Opus in testing at a third of the latency (7-9 s vs 25 s per call).
-const MODEL = process.env.ROUNDS_MODEL || 'claude-sonnet-5-5';
+const MODEL = process.env.MEDLEARN_MODEL || process.env.ROUNDS_MODEL || 'claude-sonnet-5-5';
 // On Windows the native installer gives claude.exe, which is found on PATH as `claude`.
 // Set CLAUDE_BIN in .env.local if it lives somewhere PATH does not reach.
 const CLAUDE = process.env.CLAUDE_BIN || 'claude';

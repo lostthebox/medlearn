@@ -38,7 +38,6 @@ export function renderToday(root) {
     ${group('Review today', review, 'review')}
     ${group('Continue', started.slice(0, 5), 'continue')}
     ${group(started.length || due.length ? 'Not started' : 'Your topics', fresh.slice(0, 6), 'fresh')}
-    ${!open.length && !review.length ? `<p class="empty">Nothing yet. Add what comes up on rounds above.</p>` : ''}
   `;
   bindCapture(root);
 }

@@ -5,7 +5,7 @@
 //   node tools/generator.mjs            # loop
 //   node tools/generator.mjs --once     # drain the queue and exit
 //
-// Config: rounds/.env.local (SUPABASE_URL, SUPABASE_ANON_KEY, OWNER_EMAIL, OWNER_PASSWORD, ROUNDS_MODEL)
+// Config: medlearn/.env.local (SUPABASE_URL, SUPABASE_ANON_KEY, OWNER_EMAIL, OWNER_PASSWORD, MEDLEARN_MODEL)
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -17,14 +17,14 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 loadEnv(path.join(here, '..', '.env.local'));
 const { SUPABASE_URL, SUPABASE_ANON_KEY, OWNER_EMAIL, OWNER_PASSWORD } = process.env;
 if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !OWNER_EMAIL || !OWNER_PASSWORD || OWNER_PASSWORD.startsWith('PASTE')) {
-  console.error('generator: fill in rounds/.env.local first (SUPABASE_URL, SUPABASE_ANON_KEY, OWNER_EMAIL, OWNER_PASSWORD).');
+  console.error('generator: fill in medlearn/.env.local first (SUPABASE_URL, SUPABASE_ANON_KEY, OWNER_EMAIL, OWNER_PASSWORD).');
   process.exit(2);
 }
 const once = process.argv.includes('--once');
 // Roots are expanded this deep ahead of time. 2 = each topic's sections are ready before you
 // tap them (about 8 Claude calls per new topic); 1 = only the topic outline is built ahead and
 // each section is written when you open it (1 call per topic, a short wait per tap).
-const PREBUILD_DEPTH = Number(process.env.ROUNDS_PREBUILD_DEPTH || 2);
+const PREBUILD_DEPTH = Number(process.env.MEDLEARN_PREBUILD_DEPTH || process.env.ROUNDS_PREBUILD_DEPTH || 2);
 const IDLE_MS = 4000;         // poll interval when nothing is pending (realtime also wakes us)
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
@@ -41,7 +41,7 @@ let wake = () => {};
 sb.channel('gen').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'tree_requests' }, () => wake()).subscribe();
 process.on('SIGTERM', () => process.exit(0));
 
-log(`generator ready (${process.env.ROUNDS_MODEL || 'claude-sonnet-5-5'})`);
+log(`generator ready (${process.env.MEDLEARN_MODEL || process.env.ROUNDS_MODEL || 'claude-sonnet-5-5'})`);
 for (;;) {
   let did = false;
   try { did = await step(); } catch (e) { log('error:', e.message); await sleep(5000); }

@@ -1,4 +1,4 @@
--- Rounds Study Companion — schema v1
+-- Med Learn — schema v1
 -- Run this once in the Supabase SQL editor (or `supabase db push`).
 -- Every table carries user_id and is protected by row-level security, so the
 -- data model is already multi-user ready even though v1 has a single owner.

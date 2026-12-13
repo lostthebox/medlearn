@@ -1,4 +1,4 @@
--- Rounds — knowledge tree (v2). Run in the Supabase SQL editor after 001_init.sql.
+-- Med Learn — knowledge tree (v2). Run in the Supabase SQL editor after 001_init.sql.
 -- Nodes are short generated paragraphs; requests are the queue the laptop generator works through.
 
 create table public.tree_nodes (

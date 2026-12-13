@@ -1,6 +1,7 @@
 # Installs the generator as a Windows scheduled task: it starts when you sign in to Windows
 # and restarts if it stops. Run through npm:
-#   npm run generator:install      npm run generator:uninstall
+#   npm.cmd run generator:install      npm.cmd run generator:uninstall
+# Running install again after "git pull" restarts the generator on the new code.
 param([string]$Mode = "install")
 $ErrorActionPreference = "Stop"
 
@@ -9,7 +10,16 @@ $Root = Split-Path -Parent $PSScriptRoot
 $LogDir = Join-Path $env:LOCALAPPDATA "medlearn"
 $Log = Join-Path $LogDir "generator.log"
 
+# Stops the task and any generator still running, so an update never leaves two running.
+function Stop-Generator {
+  Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+  Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -like "*generator.mjs*" } |
+    ForEach-Object { Invoke-CimMethod -InputObject $_ -MethodName Terminate | Out-Null }
+}
+
 if ($Mode -eq "uninstall") {
+  Stop-Generator
   Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
   Write-Host "generator removed"
   exit 0
@@ -33,6 +43,7 @@ $Settings = New-ScheduledTaskSettingsSet `
   -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) `
   -MultipleInstances IgnoreNew
 
+Stop-Generator
 Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
 Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger $Trigger -Settings $Settings `
   -Description "Writes MedLearn lessons with Claude Code" | Out-Null

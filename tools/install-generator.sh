@@ -3,11 +3,11 @@
 #   npm run generator:install      npm run generator:uninstall
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-LABEL=com.rounds.generator
+LABEL=com.medlearn.generator
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 NODE="$(command -v node)"
 CLAUDE_DIR="$(dirname "$(command -v claude)")"
-mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs/rounds"
+mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs/medlearn"
 
 if [ "$1" = "uninstall" ]; then
   launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
@@ -27,10 +27,10 @@ cat > "$PLIST" <<EOF
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>ThrottleInterval</key><integer>15</integer>
-  <key>StandardOutPath</key><string>$HOME/Library/Logs/rounds/generator.log</string>
-  <key>StandardErrorPath</key><string>$HOME/Library/Logs/rounds/generator.log</string>
+  <key>StandardOutPath</key><string>$HOME/Library/Logs/medlearn/generator.log</string>
+  <key>StandardErrorPath</key><string>$HOME/Library/Logs/medlearn/generator.log</string>
 </dict></plist>
 EOF
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
-echo "generator installed and running; log: ~/Library/Logs/rounds/generator.log"
+echo "generator installed and running; log: ~/Library/Logs/medlearn/generator.log"

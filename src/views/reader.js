@@ -381,7 +381,7 @@ function bindReading(page, item, lesson, highlights) {
   const left = $('.bar-left');
   const article = $('.lesson', page);
   const suppTop = () => document.getElementById('sec-supp')?.offsetTop ?? $('.lesson-foot', page)?.offsetTop ?? article.scrollHeight;
-  const posKey = `rounds-pos-${lesson.id}`;
+  const posKey = `medlearn-pos-${lesson.id}`;
   let lastY = scrollY, saveT = null;
   const onScroll = () => {
     const y = scrollY;
@@ -396,7 +396,7 @@ function bindReading(page, item, lesson, highlights) {
   };
   addEventListener('scroll', onScroll, { passive: true });
   try {
-    const saved = +localStorage.getItem(posKey);
+    const saved = +(localStorage.getItem(posKey) || localStorage.getItem(`rounds-pos-${lesson.id}`));
     if (saved > 300) {
       requestAnimationFrame(() => scrollTo(0, saved));
       toast('Continuing where you left off');
@@ -413,5 +413,5 @@ function bindReading(page, item, lesson, highlights) {
   };
 }
 
-function readPrefs() { try { return { size: 19, ...JSON.parse(localStorage.getItem('rounds-reader') || '{}') }; } catch { return { size: 19 }; } }
-function savePrefs(p) { try { localStorage.setItem('rounds-reader', JSON.stringify(p)); } catch { /* ignore */ } }
+function readPrefs() { try { return { size: 19, ...JSON.parse(localStorage.getItem('medlearn-reader') || localStorage.getItem('rounds-reader') || '{}') }; } catch { return { size: 19 }; } }
+function savePrefs(p) { try { localStorage.setItem('medlearn-reader', JSON.stringify(p)); } catch { /* ignore */ } }
