@@ -11,7 +11,7 @@ export function renderSettings(root) {
       <h2>Study preferences <span class="muted small">(optional)</span></h2>
       <label>Extra focus<input name="career_interest" value="${esc(s.career_interest || '')}" placeholder="e.g. medicolegal death investigation, cardiac devices"></label>
       <label>Areas to emphasise<input name="emphasis" value="${esc((s.emphasis || []).join(', '))}" placeholder="e.g. cardiovascular, toxicology"></label>
-      <p class="small muted">Lessons are written for an anatomic pathologist in cardiovascular and autopsy fellowship, starting forensic fellowship in July 2027. These fields add to that; leave them empty if not needed.</p>
+      <p class="small muted">Lessons are written for a fellowship-level anatomic pathologist focused on autopsy and forensic pathology. These fields add to that; leave them empty if not needed.</p>
       <h2>Reading</h2>
       <label>Theme<select name="theme">
         ${['auto', 'light', 'dark'].map((t) => `<option value="${t}" ${s.theme === t ? 'selected' : ''}>${{ auto: 'Follow device', light: 'Paper (light)', dark: 'Night (dark)' }[t]}</option>`).join('')}

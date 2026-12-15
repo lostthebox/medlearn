@@ -1,5 +1,5 @@
 // Who the lessons are for. Always sent; Settings > "Extra focus" adds to it.
-export const READER = 'The reader is an anatomic pathologist (AP residency completed) who is now a cardiovascular and autopsy pathology fellow and starts a forensic pathology fellowship in July 2027, and who wants to stay sharp clinically as well as diagnostically.';
+export const READER = 'The reader is a fellowship-level anatomic pathologist focused on autopsy and forensic pathology, who wants clinical knowledge at intern level.';
 
 /** The reader line plus any extra focus from Settings. */
 export function profile(level) {
